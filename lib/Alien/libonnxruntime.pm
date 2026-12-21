@@ -56,6 +56,25 @@ C<Perl_5> (Artistic-1.0-Perl OR GPL-1.0-or-later).
 
 =over 4
 
+=item C<ONNXRUNTIME_ROOT>
+
+Optional prefix directory of a preinstalled ONNX Runtime distribution (for
+example, an unpacked official release archive or MacPorts prefix under
+F</opt/local>) containing F<include/onnxruntime_c_api.h> (or
+F<include/onnxruntime/onnxruntime_c_api.h>) and F<lib/>. When set, this prefix
+is used as a C<system> install instead of invoking C<pkg-config>, and
+C<-Wl,-rpath,$ONNXRUNTIME_ROOT/lib> is automatically appended on macOS and
+Linux (required on macOS because the official C<.dylib> uses an C<@rpath>
+install name).
+
+=item C<PKG_CONFIG_PATH>
+
+When C<ONNXRUNTIME_ROOT> is unset, C<Alien::libonnxruntime> probes for
+C<libonnxruntime.pc> via C<pkg-config>. Point C<PKG_CONFIG_PATH> at any custom
+prefix (such as MacPorts F</opt/local/lib/pkgconfig> or a directory containing
+a local F<libonnxruntime.pc>, including C<-Wl,-rpath,${prefix}/lib> in C<Libs>
+on macOS).
+
 =item C<ALIEN_ONNXRUNTIME_VERSION>
 
 Optional version string (e.g. C<1.27.1>) pinning the NuGet release downloaded
