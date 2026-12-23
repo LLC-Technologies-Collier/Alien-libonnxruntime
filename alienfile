@@ -26,6 +26,14 @@ if (defined $ENV{ONNXRUNTIME_ROOT} && length $ENV{ONNXRUNTIME_ROOT}) {
     $build->install_prop->{my_ort_lib}  = $lib;
     return 'system';
   };
+} elsif ($^O eq 'darwin' && -f '/opt/local/include/onnxruntime/onnxruntime_c_api.h' && -d '/opt/local/lib') {
+  probe sub {
+    my ($build) = @_;
+    $build->install_prop->{my_ort_root} = '/opt/local';
+    $build->install_prop->{my_ort_inc}  = '/opt/local/include/onnxruntime';
+    $build->install_prop->{my_ort_lib}  = '/opt/local/lib';
+    return 'system';
+  };
 } else {
   plugin 'PkgConfig' => (
     pkg_name => 'libonnxruntime',
