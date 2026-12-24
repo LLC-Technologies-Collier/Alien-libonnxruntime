@@ -1,6 +1,6 @@
 Revision history for Alien-libonnxruntime
 
-{{$NEXT}}
+0.016  2026-12-24
     - fix(alienfile): auto-probe MacPorts /opt/local on macOS (#5)
     - chore: apply PDLPorters review hygiene (tests, pdldoc_add, ndarray wording, CI)
     - Support ONNXRUNTIME_ROOT and fix macOS share install (issue #5)
