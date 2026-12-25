@@ -13,11 +13,16 @@ WriteMakefile($abmm->mm_args(
   AUTHOR        => 'C.J. Collier <cjac@google.com>',
   LICENSE       => 'perl_5',
   CONFIGURE_REQUIRES => {
+    'Alien::Build'        => '0.32',
     'Alien::Build::MM'    => '0.32',
     'ExtUtils::MakeMaker' => '6.52',
+    'HTTP::Tiny'          => '0',
+    'Path::Tiny'          => '0.100',
   },
   BUILD_REQUIRES => {
     'Alien::Build::MM' => '0.32',
+    'HTTP::Tiny'       => '0',
+    'Path::Tiny'       => '0.100',
   },
   PREREQ_PM => {
     'Alien::Base' => '0.038',
