@@ -90,7 +90,7 @@ share {
     require Path::Tiny;
 
     my $nuget = 'https://api.nuget.org/v3-flatcontainer/microsoft.ml.onnxruntime';
-    my $http  = HTTP::Tiny->new;
+    my $http  = HTTP::Tiny->new(verify_SSL => 1);
     my $version = $ENV{ALIEN_ONNXRUNTIME_VERSION} // do {
       my $res = $http->get("$nuget/index.json");
       die "$nuget/index.json: $res->{status} $res->{reason}\n" unless $res->{success};

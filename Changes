@@ -1,6 +1,7 @@
 Revision history for Alien-libonnxruntime
 
 {{$NEXT}}
+    - Security: enable verify_SSL => 1 in alienfile HTTP::Tiny->new() for TLS verification.
     - Declare Path::Tiny, HTTP::Tiny, and Alien::Build in CONFIGURE_REQUIRES / BUILD_REQUIRES.
 
 0.016  2026-12-24
